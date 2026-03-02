@@ -1,0 +1,62 @@
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { FormData, FormState, Mode } from "@/app/type/index";
+
+const INITFormData: FormData = {
+  id: "",
+  name: "",
+  dateOfBirth: new Date(),
+  address: {
+    streetadress: "",
+    city: "",
+    state: "",
+    country: "",
+  },
+  hobbies: {
+    reading: false,
+    playing: false,
+  },
+  gender: "male",
+  phone: 0,
+  email: "",
+};
+
+const INITMode: Mode = {
+  modeName: "insert",
+  id: "",
+  isSuccess: false,
+};
+
+const initialState: FormState = {
+  formData: INITFormData,
+  allData: [],
+  mode: INITMode,
+};
+
+const formSlice = createSlice({
+  name: "form",
+  initialState,
+  reducers: {
+    addToAllData: (state: FormState, action: PayloadAction<FormData>) => {
+      state.allData.push(action.payload);
+    },
+    deleteToAllData: (state: FormState, action: PayloadAction<string>) => {
+      state.allData = state.allData.filter(
+        (item) => item.id !== action.payload,
+      );
+    },
+    deleteToAllDatas: (state: FormState, action: PayloadAction<string[]>) => {
+      state.allData = state.allData.filter(
+        (item) => !action.payload.includes(item.id),
+      );
+    },
+    updateToAllData: (
+      state: FormState,
+      action: PayloadAction<{ id: string; newFormData: Partial<FormData> }>,
+    ) => {
+       state.allData.filter((item) => action.payload.id === item.id).
+    },
+  },
+});
+
+export const { addToAllData } = formSlice.actions;
+export default formSlice.reducer;

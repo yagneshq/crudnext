@@ -1,0 +1,30 @@
+export type FormData = {
+  id: string;
+  name: string;
+  dateOfBirth: Date;
+  address: {
+    streetadress: string;
+    city: string;
+    state: string;
+    country: string;
+  };
+  hobbies: {
+    reading: boolean;
+    playing: boolean;
+  };
+  gender: "male" | "female";
+  phone: number;
+  email: string;
+};
+
+export type Mode = {
+  modeName: string;
+  id: string;
+  isSuccess: boolean;
+};
+
+export type FormState = {
+  formData: FormData;
+  allData: Array<FormData>;
+  mode: Mode;
+};
