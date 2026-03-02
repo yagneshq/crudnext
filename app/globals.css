@@ -4,7 +4,7 @@ input,
 textarea {
   border: 1px dotted black;
   padding: 10px;
-  background-color: rgb(238, 210, 174);
+  background-color: rgb(100, 210, 174);
 }
 button {
   background-color: rgb(27, 65, 168);
@@ -14,6 +14,7 @@ button {
 }
 
 a {
-   margin: 20px 10px;
+  margin: 20px 10px;
   padding: 4px 6px;
+  background-color: aliceblue;
 }
